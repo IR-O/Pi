@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800;900&family=Rubik+Spray+Paint&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;font-family:'Poppins',sans-serif;}
+
+body{
+  background:
+    radial-gradient(circle at top,#ffb6e6,#ff4d6d,#6a0572),
+    linear-gradient(135deg,#ff2d55,#8e2de2);
+  color:#fff;
+}
+
+/* 🌸 Floating Hearts (soft & aesthetic) */
+.bg span{
+  position:absolute;
+  bottom:-40px;
+  opacity:.75;
+  filter:drop-shadow(0 0 8px rgba(255,255,255,.6));
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  to{transform:translateY(-120vh) rotate(360deg);}
+}
+
+/* 🌈 Center Glass Card */
+.center{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  text-align:center;
+}
+
+.card{
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(14px);
+  border-radius:28px;
+  padding:35px 25px 45px;
+  box-shadow:
+    0 0 40px rgba(255,105,180,.45),
+    inset 0 0 20px rgba(255,255,255,.15);
+  animation:fadeInUp 1.2s ease;
+}
+
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* 💖 Main Text */
+h1{
+  font-size:2.5rem;
+  font-weight:900;
+  line-height:1.2;
+  text-shadow:
+    0 0 15px #ffb3ff,
+    0 0 35px #ff4dff;
+  animation:glowPulse 2s infinite;
+}
+
+@keyframes glowPulse{
+  50%{text-shadow:0 0 25px #fff,0 0 60px #ff66cc;}
+}
+
+/* 💘 Buttons */
+.buttons{
+  margin-top:35px;
+  position:relative;
+  height:130px;
+}
+
+button{
+  padding:16px 44px;
+  font-size:1.25rem;
+  font-weight:900;
+  border:none;
+  border-radius:60px;
+  position:absolute;
+}
+
+#yes{
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(45deg,#ff2d55,#ff9acb);
+  box-shadow:0 0 25px #ff8fd8;
+  color:#fff;
+}
+#yes:active{
+  transform:translateX(-50%) scale(.94);
+}
+
+#no{
+  background:rgba(0,0,0,.55);
+  color:#fff;
+}
+
+/* 🎉 Celebration */
+#party{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle,#ff8fd8,#7b2ff7);
+  z-index:50;
+  text-align:center;
+  overflow:hidden;
+}
+
+#party h2{
+  margin-top:25px;
+  font-family:'Rubik Spray Paint',cursive;
+  font-size:3rem;
+  text-shadow:0 0 25px #fff;
+  animation:pop 1s ease;
+}
+@keyframes pop{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+
+/* 💌 Love Letter */
+#letter{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  z-index:80;
+  align-items:center;
+  justify-content:center;
+}
+
+#letter div{
+  background:#fff;
+  color:#ff2d55;
+  padding:30px;
+  border-radius:24px;
+  width:85%;
+  font-family:'Pacifico',cursive;
+  font-size:1.2rem;
+  animation:fadeInUp .6s ease;
+}
+
+/* 📲 Share */
+#share{
+  display:none;
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25d366;
+  padding:14px 22px;
+  border-radius:50px;
+  font-weight:900;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="center" id="ask">
+  <div class="card">
+    <h1>PREETI,<br>WILL YOU BE<br>MY VALENTINE? 💖</h1>
+
+    <div class="buttons">
+      <button id="yes">YES 💘</button>
+      <button id="no">NO 😏</button>
+    </div>
+  </div>
+</div>
+
+<div id="party">
+  <h2>I KNEW YOU LOVE ME 💞</h2>
+</div>
+
+<div id="letter">
+  <div>
+    💌 Preeti,<br><br>
+    This moment is officially ours ✨  
+    From smiles to madness,  
+    I choose you every time 💖<br><br>
+    Forever & always 😘
+  </div>
+</div>
+
+<div id="share">📲 Share</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_7d3a4bbf69.mp3">
+</audio>
+
+<script>
+/* 💕 Background Hearts */
+const bg=document.querySelector('.bg');
+const hearts=["❤️","💖","💘","💝","💕","💞","💓","✨"];
+for(let i=0;i<60;i++){
+ let s=document.createElement("span");
+ s.innerText=hearts[Math.random()*hearts.length|0];
+ s.style.left=Math.random()*100+"vw";
+ s.style.fontSize=14+Math.random()*28+"px";
+ s.style.animationDuration=6+Math.random()*10+"s";
+ bg.appendChild(s);
+}
+
+/* 😈 NO Button Escape */
+const no=document.getElementById("no");
+function run(){
+  no.style.left=Math.random()*70+"%";
+  no.style.top=Math.random()*90+"px";
+  navigator.vibrate?.(40);
+}
+no.onmouseover=run;
+no.ontouchstart=run;
+
+/* 💖 YES */
+yes.onclick=()=>{
+  ask.style.display="none";
+  party.style.display="block";
+  music.play();
+  setTimeout(()=>letter.style.display="flex",2200);
+  setTimeout(()=>share.style.display="block",3200);
+};
+
+/* 📲 Share */
+share.onclick=()=>{
+  navigator.share?.({
+    title:"Valentine 💖",
+    text:"She said YES 😍💞",
+    url:location.href
+  });
+};
+</script>
+
+</body>
+</html>
